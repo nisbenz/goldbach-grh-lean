@@ -1,0 +1,19 @@
+(∀ (K : ℕ) (I : Finset ℕ) (V : ℕ → ℕ), 0 < K → (∀ i ∈ I, V i < K) →
+  (1 / (K : ℂ)) *
+    (∑ j ∈ Finset.range K,
+      ∑ i ∈ I, (Complex.exp (2 * Real.pi * Complex.I / (K : ℂ))) ^ (j * V i)) =
+    (((I.filter (fun i => V i = 0)).card : ℕ) : ℂ)) ∧
+(∀ (N K a b : ℕ), 0 < a → 0 < b → a + b = N → N ^ 2 < 2 ^ K →
+  a.primeFactorsList.length + b.primeFactorsList.length < K) ∧
+(∀ (K M : ℕ) (c : ℕ → ℝ), 0 < K → (∀ v, 0 ≤ c v) →
+  (∑ v ∈ Finset.range K,
+    c v * Real.cos (2 * Real.pi * (v : ℝ) / (K : ℝ))) ≥
+    (1 - (2 * Real.pi * (M : ℝ) / (K : ℝ)) ^ 2 / 2) *
+      (∑ v ∈ (Finset.range K).filter (· ≤ M), c v) -
+      (∑ v ∈ (Finset.range K).filter (fun v => M < v), c v)) ∧
+(∀ (r s t : ℕ), r.Prime → s.Prime → t.Prime → r < s → s < t →
+  Squarefree (r * s * t) ∧ Squarefree r ∧
+  ArithmeticFunction.liouville (r * s * t) = -1 ∧
+  ArithmeticFunction.liouville r = -1 ∧
+  (∀ q : ℕ, q.Prime → q ∣ r * s * t → r ≤ q) ∧
+  (r * s * t) + r = r * s * t + r)

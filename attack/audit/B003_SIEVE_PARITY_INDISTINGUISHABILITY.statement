@@ -1,0 +1,19 @@
+(∀ {ι : Type} (I : Finset ι) (a b : ι → ℝ),
+  (∑ i ∈ I, min (a i) (b i)) ≤ min (∑ i ∈ I, a i) (∑ i ∈ I, b i)) ∧
+(∃ (a b : Fin 2 → ℝ),
+  (∀ i, 0 ≤ a i ∧ 0 ≤ b i) ∧
+  (∑ i : Fin 2, min (a i) (b i)) = 0 ∧
+  0 < min (∑ i : Fin 2, a i) (∑ i : Fin 2, b i)) ∧
+(∀ (z y m : ℕ), 1 < z → z ≤ y →
+  ((m.Prime ∧ y ≤ m →
+      (1 : ℝ) - (1 / 2 : ℝ) * (((m.primeFactors.filter (· < y)).card : ℕ) : ℝ) = 1) ∧
+   (∀ p q : ℕ, p.Prime → q.Prime → z < p → p < y → y ≤ q → m = p * q →
+      (1 : ℝ) - (1 / 2 : ℝ) * (((m.primeFactors.filter (· < y)).card : ℕ) : ℝ) = 1 / 2) ∧
+   (∀ p q : ℕ, p.Prime → q.Prime → y ≤ p → y ≤ q → m = p * q →
+      (1 : ℝ) - (1 / 2 : ℝ) * (((m.primeFactors.filter (· < y)).card : ℕ) : ℝ) = 1))) ∧
+(∀ (S : Finset ℕ) (c A Aplus : ℕ → ℝ) (ε : ℝ),
+  (∀ m ∈ S, 0 ≤ Aplus m) →
+  (∀ p ∈ S, p.Prime → Aplus p = 0) →
+  (∀ m ∈ S, ¬ m.Prime → c m ≤ 0) →
+  |(∑ m ∈ S, c m * A m) - (∑ m ∈ S, c m * Aplus m)| ≤ ε →
+  (∑ m ∈ S, c m * Aplus m) ≤ 0 ∧ (∑ m ∈ S, c m * A m) ≤ ε)

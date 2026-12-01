@@ -1,0 +1,35 @@
+(∀ (W : ℕ → ℝ), (∀ n : ℕ, 0 ≤ W n) →
+  (∀ n : ℕ, 0 < n →
+    0 ≤ W n * (1 + (ArithmeticFunction.liouville n : ℝ)) ∧
+    0 ≤ W n * (1 - (ArithmeticFunction.liouville n : ℝ))) ∧
+  (∀ p : ℕ, p.Prime →
+    W p * (1 + (ArithmeticFunction.liouville p : ℝ)) = 0)) ∧
+(∀ p : ℕ, p.Prime → 2 < p →
+  (1 + 1 / ((p : ℝ) - 2)) / (1 + (1 / ((p : ℝ) - 2)) / (p : ℝ)) =
+    (p : ℝ) / ((p : ℝ) - 1)) ∧
+(∀ d : ℕ, 0 < d → Odd d → Squarefree d →
+  (∏ p ∈ d.primeFactors,
+    (1 + 1 / ((p : ℝ) - 2)) / (1 + (1 / ((p : ℝ) - 2)) / (p : ℝ))) =
+    (d : ℝ) / (Nat.totient d : ℝ)) ∧
+(∀ (W : ℕ → ℝ) (d : ℕ) (S : Finset ℕ), 0 < d →
+  (∑ m ∈ S, W (d * m) * (1 + (ArithmeticFunction.liouville (d * m) : ℝ))) =
+    (∑ m ∈ S, W (d * m)) +
+      (ArithmeticFunction.liouville d : ℝ) *
+        (∑ m ∈ S, W (d * m) * (ArithmeticFunction.liouville m : ℝ)) ∧
+  (∑ m ∈ S, W (d * m) * (1 - (ArithmeticFunction.liouville (d * m) : ℝ))) =
+    (∑ m ∈ S, W (d * m)) -
+      (ArithmeticFunction.liouville d : ℝ) *
+        (∑ m ∈ S, W (d * m) * (ArithmeticFunction.liouville m : ℝ))) ∧
+(∀ (W : ℕ → ℝ) (P : Finset (ℕ × ℕ)),
+  (∀ x ∈ P, 0 < x.1 ∧ 0 < x.2) →
+  (∑ x ∈ P, W (x.1 * x.2) * (1 + (ArithmeticFunction.liouville (x.1 * x.2) : ℝ)) *
+      (ArithmeticFunction.liouville x.1 : ℝ) * (ArithmeticFunction.liouville x.2 : ℝ)) =
+    (∑ x ∈ P, W (x.1 * x.2) * (1 + (ArithmeticFunction.liouville (x.1 * x.2) : ℝ))) ∧
+  (∑ x ∈ P, W (x.1 * x.2) * (1 - (ArithmeticFunction.liouville (x.1 * x.2) : ℝ)) *
+      (ArithmeticFunction.liouville x.1 : ℝ) * (ArithmeticFunction.liouville x.2 : ℝ)) =
+    -(∑ x ∈ P, W (x.1 * x.2) * (1 - (ArithmeticFunction.liouville (x.1 * x.2) : ℝ)))) ∧
+(∀ (z : ℕ) (S : Finset ℕ) (A : ℕ → ℝ),
+  (∀ m ∈ S, 0 ≤ A m) →
+  (∀ m ∈ S, 1 < m ∧ m < z ^ 3 ∧ ∀ p : ℕ, p.Prime → p ∣ m → z < p) →
+  (∑ m ∈ S, A m * (ArithmeticFunction.liouville m : ℝ)) < (∑ m ∈ S, A m) →
+  ∃ p ∈ S, p.Prime ∧ 0 < A p)

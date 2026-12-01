@@ -297,6 +297,51 @@
       "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/BinaryExceptionalFull.lean",
       "sha256": "3b323b2d434768b55e8f1a3a7d1154294d0964e7c38f80d42933d05298fbb187",
       "created": "2026-11-30T23:33:09Z"
+    },
+    {
+      "submission_id": "68b325c2d24a4246b1b1e3492544a50e",
+      "lease_id": "494f63d3afee4c26809f62d6d70e4715",
+      "blocker_id": "B-003",
+      "holder": "gemini-b003-5waves",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/ParityCountermodelCore.lean",
+      "sha256": "6ef180a6e1993a8289ad3c0c8f20c06ab55dd5c70c6c1f77effec65f64380261",
+      "created": "2026-12-01T22:28:49Z"
+    },
+    {
+      "submission_id": "7c8263289d374ff781975d58464f6405",
+      "lease_id": "f47440760e944e2b9480e3c49359308e",
+      "blocker_id": "B-003",
+      "holder": "gemini-b003-wave2",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleTriplingSupport.lean",
+      "sha256": "6c887d34e5180f9b552e4c0f447074eb6e2f71cd05fdd30eb795a8b30f0d1465",
+      "created": "2026-12-01T22:31:02Z"
+    },
+    {
+      "submission_id": "4db7545f9c754b8085edf90838c37bf4",
+      "lease_id": "07f846ca45414ce9970e2eec7aef4a46",
+      "blocker_id": "B-003",
+      "holder": "gemini-b003-wave3",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/SieveParityIndistinguishability.lean",
+      "sha256": "89b42df33f463f0abca11ed7f996e36b44c8a5b20e076f138419d379283c4522",
+      "created": "2026-12-01T22:33:49Z"
+    },
+    {
+      "submission_id": "64e5b2cb5ac44a9796872409fb3fc451",
+      "lease_id": "0c7e242bdc6047c6987b604d468ea1f0",
+      "blocker_id": "B-003",
+      "holder": "gemini-b003-wave4",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleRootOfUnityFilter.lean",
+      "sha256": "5a02de705e63ec0b56a510433377617441e57d80b0e58db360e319efc37fcd4c",
+      "created": "2026-12-01T22:35:43Z"
+    },
+    {
+      "submission_id": "af75bc08eaf54f33acbe5f4837a55d22",
+      "lease_id": "75995028d625474dbb680bc4f6eafcee",
+      "blocker_id": "B-003",
+      "holder": "gemini-b003-wave5",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/BilinearParitySeparation.lean",
+      "sha256": "13b56fa422ee5708818ee08f2946e652ccbbad472d9b3e3e6a51ceb61006d6c5",
+      "created": "2026-12-01T22:37:23Z"
     }
   ]
 }

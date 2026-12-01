@@ -1,0 +1,26 @@
+(∀ (z : ℕ) (S : Finset ℕ) (A : ℕ → ℝ),
+  (∀ m ∈ S, 1 < m ∧ m < z ^ 3 ∧ ∀ p : ℕ, p.Prime → p ∣ m → z < p) →
+  2 * (∑ m ∈ S.filter Nat.Prime, A m) =
+    (∑ m ∈ S, A m) - (∑ m ∈ S, A m * (ArithmeticFunction.liouville m : ℝ))) ∧
+(∀ (I J : Finset ℕ) (X : ℕ → ℕ → ℝ) (b : ℕ → ℝ),
+  let Y := fun k => ∑ d ∈ I, X d k;
+  let G := ∑ k ∈ J, (Y k) ^ 2;
+  let D := ∑ k ∈ J, ∑ d ∈ I, (X d k) ^ 2;
+  let O := G - D;
+  -D ≤ O ∧
+  (∑ k ∈ J, b k * Y k) ^ 2 ≤ (∑ k ∈ J, (b k) ^ 2) * (D + O)) ∧
+(∀ (I J : Finset ℕ) (X : ℕ → ℕ → ℝ),
+  (∀ k ∈ J, 0 < k) →
+  let Y := fun k => ∑ d ∈ I, X d k;
+  let G := ∑ k ∈ J, (Y k) ^ 2;
+  let D := ∑ k ∈ J, ∑ d ∈ I, (X d k) ^ 2;
+  let O := G - D;
+  (∑ k ∈ J, (ArithmeticFunction.liouville k : ℝ) * Y k) ^ 2 ≤ (J.card : ℝ) * (D + O)) ∧
+(∀ (P : Finset (ℕ × ℕ)) (K : ℕ → ℕ → ℝ) (A : ℕ → ℝ),
+  (∀ x ∈ P, 1 < x.1 ∧ 1 < x.2) →
+  (∑ x ∈ P, K x.1 x.2 * (if (x.1 * x.2).Prime then (0 : ℝ) else A (x.1 * x.2))) =
+    (∑ x ∈ P, K x.1 x.2 * A (x.1 * x.2))) ∧
+(∀ (R_prime R_pp M_I M_II M_small : ℝ),
+  R_prime + R_pp = M_I + M_II + M_small →
+  R_pp < M_I + M_small - |M_II| →
+  0 < R_prime)
