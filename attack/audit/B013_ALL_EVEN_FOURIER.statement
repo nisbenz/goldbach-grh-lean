@@ -1,0 +1,8 @@
+∀ (M : ℕ) [NeZero M], 4 ≤ M → Even M →
+  ∃ D : Finset ℕ, D.card = M / 2 - 1 ∧
+    (∀ a ∈ D, a < M) ∧
+    (∀ a ∈ D, ∀ b ∈ D, (a + b) % M ≠ 0) ∧
+    (∀ k : ℕ, 0 < k → k < M / 2 → k ∈ D ∨ M - k ∈ D) ∧
+    ∀ r : ℕ, 0 < r → r < M →
+      ‖∑ x ∈ D, ZMod.stdAddChar (-(r : ZMod M) * (x : ZMod M))‖ ≤
+        1 + 6 * Real.sqrt ((M : ℝ) * Real.log M)
