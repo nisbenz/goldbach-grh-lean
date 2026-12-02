@@ -1,15 +1,5 @@
 {
-  "leases": [
-    {
-      "lease_id": "9db8d1c028dc4dcf8708d772f1bf2e53",
-      "blocker_id": "B-011",
-      "holder": "gemini-b011-zeropair",
-      "expires": "2026-12-02T02:54:11Z",
-      "beats": 0,
-      "max_beats": 12,
-      "created": "2026-12-02T02:09:11Z"
-    }
-  ],
+  "leases": [],
   "submissions": [
     {
       "submission_id": "745c8be1979d458f99e620a07a5f27f4",
@@ -379,6 +369,24 @@
       "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/PostGrhMinorArcL2Wall.lean",
       "sha256": "59c07a7c6ffb630035a2e5ec201ca304b022a86472150ae7d6464bc9a4b9d21f",
       "created": "2026-12-02T02:06:47Z"
+    },
+    {
+      "submission_id": "bef76b4abb4b47748cbb51f59c2fc985",
+      "lease_id": "9db8d1c028dc4dcf8708d772f1bf2e53",
+      "blocker_id": "B-011",
+      "holder": "gemini-b011-zeropair",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/ZeroPairGammaKernel.lean",
+      "sha256": "9cebe838aa97a2191bd97a576d9e43e7e0ea6bce9d677de2a5dde9bd80bd0c2d",
+      "created": "2026-12-02T02:15:07Z"
+    },
+    {
+      "submission_id": "14b42127ffa84a6192d2e0e5c1f5106d",
+      "lease_id": "c05eb0815ed249699450afe723538c4d",
+      "blocker_id": "B-010",
+      "holder": "gemini-b010-momentwall",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/MeanSquareMomentWall.lean",
+      "sha256": "8a1d97a4efe65c668714c90009517181e5f5c8283003f894db5d4176ac7ab866",
+      "created": "2026-12-02T02:15:07Z"
     }
   ]
 }

@@ -913,6 +913,22 @@
       "statement": "Goldbach.PostGrhMinorArcL2Wall: proves unconditionally on Lean v4.36.0 exact Parseval on [a, a+1], the single-arc dual L^2 cap int_{-1/(2qQ)}^{1/(2qQ)} ||V_N(beta)||^2 <= min(N, N^2/(qQ)), the Universal Disjoint Major-Arc L^2 Ceiling sum_{q=1}^Q (mu(q)^2/phi(q)) int_{-1/(2qQ)}^{1/(2qQ)} ||V_N(beta)||^2 <= (15/16) N log N + 15 N for EVERY N >= 4 and EVERY cutoff Q >= 1 (including Q > sqrt(N)), and that whenever theta(N)-theta(K) >= (49/50) N, log K >= (49/50) log N, and log N > 50(c+15), the unexplained minor-arc L^2 deficit strictly exceeds c*N for every Q >= 1.",
       "source": "attack/lean/Goldbach/PostGrhMinorArcL2Wall.lean; attack/audit/B002_POST_GRH_MINOR_ARC_L2_WALL.statement; attack/audit/B002_POST_GRH_ATTACK.md",
       "notes": "Strict run 9e3cd5a1ea47416c849c89495d0ca95c ACCEPTED (172 constants, defs=[], axioms [propext, Classical.choice, Quot.sound], sha256 59c07a7c6ffb630035a2e5ec201ca304b022a86472150ae7d6464bc9a4b9d21f); desk submission 1c73406576ac426eb65452a02907b93c. Proves unsigned minor-arc L^2 bounds cannot resolve pointwise Binary Goldbach at any cutoff Q even post-GRH. B-002 remains open."
+    },
+    {
+      "id": "GB-B011-ZERO-PAIR-GAMMA-KERNEL",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "Goldbach.ZeroPairGammaKernel: proves unconditionally on Lean v4.36.0 on real Mathlib Complex.Gamma exact reflection modulus identities ||Gamma(1/2+it)||^2 = pi/cosh(pi*t) and ||Gamma(1+it)||^2 = pi*t/sinh(pi*t) (t != 0), exact two-sided same-sign T^(-1/2) law sqrt(pi)/sqrt(gamma+gamma') <= ||Gamma(1/2+i*gamma)*Gamma(1/2+i*gamma')/Gamma(1+i*(gamma+gamma'))|| <= sqrt(2*pi)/sqrt(gamma+gamma') (gamma,gamma' >= 1), opposite-sign exponential damping <= (2*pi/|gamma-gamma''|)*exp(-2*pi*min(gamma,gamma'')), exact T^(3/2)*(log T)^2 same-sign block lower bound >= (sqrt(pi)/2)*c^2*T^(3/2)*(log T)^2, and exact twisted Gauss sum resonance = phi(q) at every divisor q | N and unimodular character chi.",
+      "source": "attack/lean/Goldbach/ZeroPairGammaKernel.lean; attack/audit/B011_ZERO_PAIR_GAMMA_KERNEL.statement; attack/audit/B011_ZERO_PAIR_GAMMA_KERNEL.md",
+      "notes": "Strict run 3eb9e47168f745b9b8147666c7344728 ACCEPTED (48 constants, defs=[], axioms [propext, Classical.choice, Quot.sound], sha256 9cebe838aa97a2191bd97a576d9e43e7e0ea6bce9d677de2a5dde9bd80bd0c2d); desk submission bef76b4abb4b47748cbb51f59c2fc985. B-011 remains open."
+    },
+    {
+      "id": "GB-B010-MEAN-SQUARE-MOMENT-WALL",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "Goldbach.MeanSquareMomentWall: proves unconditionally on Lean v4.36.0 the general L^p (p >= 1) moment-to-pointwise threshold and Markov count bound, constructive isolated-outlier sharpness for every p >= 1 and beta >= p (exists E with sum |E_n|^p = C*N^beta and E(n_0) = -C^(1/p)*N^(beta/p) <= -C^(1/p)*N), and the unconditional Bessel-product floor Delta <= sqrt(2)*B*sqrt(int_0^1 (||S||^2 + ||M||^2)) whenever ||S-M|| <= B and int_0^1 ||S||^2 - int_0^1 ||M||^2 >= Delta >= 0.",
+      "source": "attack/lean/Goldbach/MeanSquareMomentWall.lean; attack/audit/B010_MEAN_SQUARE_MOMENT_WALL.statement; attack/audit/B010_MEAN_SQUARE_MOMENT_WALL.md",
+      "notes": "Strict run 30e9e1dd883c46258137f43383b02646 ACCEPTED (4 constants, defs=[], axioms [propext, Classical.choice, Quot.sound], sha256 8a1d97a4efe65c668714c90009517181e5f5c8283003f894db5d4176ac7ab866); desk submission 14b42127ffa84a6192d2e0e5c1f5106d. B-010 remains open."
     }
   ]
 }
