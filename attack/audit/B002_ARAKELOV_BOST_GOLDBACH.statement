@@ -1,0 +1,33 @@
+(∀ (N : ℕ) (a : ℤ) (b : ℕ), a ≠ 0 → 0 < b →
+  ∑ p ∈ b.primeFactors.filter (fun p => ¬ (p < N ∧ (N - p).Prime)),
+    (b.factorization p : ℝ) * Real.log (p : ℝ)
+    < -Real.log (|(a : ℝ)| / (b : ℝ)) →
+  ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = N) ∧
+(∀ (N : ℕ) (c δ : ℝ) (e : ℕ → ℝ),
+  0 ≤ c + 2 * δ →
+  δ ≤ ∑ p ∈ (Finset.Ico 2 N).filter Nat.Prime, e p * Real.log (p : ℝ) →
+  ∑ p ∈ ((Finset.Ico 2 N).filter Nat.Prime).filter (fun p => ¬ (N - p).Prime),
+    e p * Real.log (p : ℝ) < -c / 2 →
+  ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = N) ∧
+(∀ (N : ℕ) (c δ M : ℝ) (w g : ℕ → ℝ),
+  0 ≤ c + 2 * δ →
+  c + 2 * δ ≤
+    M - ∑ p ∈ (Finset.Ico 2 N).filter Nat.Prime, (w p - g p) * Real.log (p : ℝ) →
+  (∀ p : ℕ, p < N → p.Prime → ¬ (N - p).Prime → g p = 0) →
+  M < ∑ p ∈ (Finset.Ico 2 N).filter Nat.Prime, w p * Real.log (p : ℝ) →
+  ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = N) ∧
+(∀ (N : ℕ), 2 ≤ N → ∀ (c : ℕ → ℤ),
+  ∃ M : ℤ,
+    ((N * (Finset.Ico 1 N).lcm id : ℕ) : ℚ) *
+      ∑ k ∈ Finset.Ico 1 N, (c k : ℚ) / ((k : ℚ) * ((N - k : ℕ) : ℚ)) = (M : ℚ)) ∧
+((∀ (N p : ℕ), p.Prime → p < N → ¬ p ∣ N → Nat.Coprime (N - p) p) ∧
+ (∀ N : ℕ,
+   (∑ p ∈ (Finset.Ico 2 N).filter Nat.Prime, Real.log (p : ℝ)) =
+     (∑ p ∈ ((Finset.Ico 2 N).filter Nat.Prime).filter (fun p => (N - p).Prime),
+       Real.log (p : ℝ)) +
+     (∑ p ∈ ((Finset.Ico 2 N).filter Nat.Prime).filter (fun p => ¬ (N - p).Prime),
+       Real.log (p : ℝ))) ∧
+ ((∑ k ∈ Finset.Ico 1 20,
+     (((-1 : ℤ) ^ k * (Nat.choose 18 (k - 1) : ℤ) : ℤ) : ℚ) /
+       ((k : ℚ) * ((20 - k : ℕ) : ℚ))) = -(1 : ℚ) / 190 ∧
+   ∀ p : ℕ, p.Prime → p ∣ 190 → ¬ (20 - p).Prime))

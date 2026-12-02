@@ -1,0 +1,44 @@
+(∀ (N : ℕ) (h : ℕ → ℝ),
+  ((∑ j ∈ Finset.Ioo 0 N, h j * h (N - j)) =
+    (∑ j ∈ Finset.Ioo 0 N, ((h j + h (N - j)) / 2) ^ 2) -
+    (∑ j ∈ Finset.Ioo 0 N, ((h j - h (N - j)) / 2) ^ 2)) ∧
+  ((∑ j ∈ Finset.Ioo 0 N, ((h j + h (N - j)) / 2) ^ 2) +
+    (∑ j ∈ Finset.Ioo 0 N, ((h j - h (N - j)) / 2) ^ 2) =
+    ∑ j ∈ Finset.Ioo 0 N, (h j) ^ 2)) ∧
+(∀ (N : ℕ), 1 < N → ∀ (a : ℕ → ℝ),
+  let κ : ℝ := (N : ℝ) / (N.totient : ℝ);
+  let h : ℕ → ℝ := fun j => a j - if N.Coprime j then κ else 0;
+  (∑ j ∈ Finset.Ioo 0 N, a j * a (N - j)) =
+    (∑ j ∈ Finset.Ioo 0 N, h j * h (N - j)) +
+      2 * κ * (∑ j ∈ (Finset.Ioo 0 N).filter N.Coprime, a j) - κ * (N : ℝ)) ∧
+((∀ M : ℕ, 2 ≤ M →
+    ∑ m ∈ (Finset.Icc 1 M).filter (fun m => ¬ m.Prime), ArithmeticFunction.vonMangoldt m ≤
+      Real.sqrt (M : ℝ) * Real.log (M : ℝ)) ∧
+ (∀ m : ℕ, 2 ≤ m →
+    (∑ j ∈ Finset.Ioo 0 m,
+        ArithmeticFunction.vonMangoldt j * ArithmeticFunction.vonMangoldt (m - j)) -
+      (∑ j ∈ (Finset.Ioo 0 m).filter (fun j => j.Prime ∧ (m - j).Prime),
+        ArithmeticFunction.vonMangoldt j * ArithmeticFunction.vonMangoldt (m - j)) ≤
+      2 * Real.sqrt (m : ℝ) * (Real.log (m : ℝ)) ^ 2) ∧
+ (∀ N : ℕ, 2 ≤ N →
+    let κ : ℝ := (N : ℝ) / (N.totient : ℝ);
+    let h : ℕ → ℝ := fun j => ArithmeticFunction.vonMangoldt j - if N.Coprime j then κ else 0;
+    (∑ j ∈ Finset.Ioo 0 N, h j * h (N - j)) +
+      2 * κ * (∑ j ∈ (Finset.Ioo 0 N).filter N.Coprime, ArithmeticFunction.vonMangoldt j) -
+      κ * (N : ℝ) >
+      2 * Real.sqrt (N : ℝ) * (Real.log (N : ℝ)) ^ 2 →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = N)) ∧
+(∀ (C : ℝ), 0 ≤ C →
+  (∀ x : ℕ, 74 ≤ x →
+    |(∑ m ∈ Finset.Icc 1 x, ArithmeticFunction.vonMangoldt m) - (x : ℝ)| ≤
+      C * Real.sqrt (x : ℝ) * (Real.log (x : ℝ)) ^ 2) →
+  ∀ (N H : ℕ), 200 ≤ N → Even N → 1 ≤ H →
+    0 < 2 * (H : ℝ) - 2 * C * Real.sqrt ((N + 2 * H : ℕ) : ℝ) *
+          (Real.log ((N + 2 * H : ℕ) : ℝ)) ^ 2 -
+        Real.log ((N + 2 * H : ℕ) : ℝ) →
+    2 * (H : ℝ) * Real.sqrt ((N + 2 * H : ℕ) : ℝ) * (Real.log ((N + 2 * H : ℕ) : ℝ)) ^ 2 <
+      (((N - 75 : ℕ) : ℝ) - C * Real.sqrt (N : ℝ) * (Real.log (N : ℝ)) ^ 2 - Real.log (N : ℝ)) *
+        (2 * (H : ℝ) - 2 * C * Real.sqrt ((N + 2 * H : ℕ) : ℝ) *
+            (Real.log ((N + 2 * H : ℕ) : ℝ)) ^ 2 -
+          Real.log ((N + 2 * H : ℕ) : ℝ)) →
+    ∃ t < H, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N + 2 * t = p + q)

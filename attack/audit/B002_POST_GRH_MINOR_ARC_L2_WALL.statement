@@ -1,0 +1,31 @@
+(∀ (N : ℕ) (f : ℕ → ℝ) (a : ℝ),
+  ∫ α in a..(a + 1),
+    ‖∑ n ∈ Finset.Icc 1 N, (f n : ℂ) *
+      Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (α : ℂ))‖ ^ 2 =
+    ∑ n ∈ Finset.Icc 1 N, (f n) ^ 2) ∧
+(∀ (N q Q : ℕ), 1 ≤ N → 1 ≤ q → 1 ≤ Q →
+  ∫ β in (-(1 / (2 * (q : ℝ) * (Q : ℝ))))..(1 / (2 * (q : ℝ) * (Q : ℝ))),
+    ‖∑ n ∈ Finset.Icc 1 N,
+      Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (β : ℂ))‖ ^ 2 ≤
+    min (N : ℝ) ((N : ℝ) ^ 2 / ((q : ℝ) * (Q : ℝ)))) ∧
+(∀ (N Q : ℕ), 4 ≤ N → 1 ≤ Q →
+  ∑ q ∈ Finset.Icc 1 Q,
+    ((((ArithmeticFunction.moebius q : ℤ) ^ 2 : ℤ) : ℝ) / (q.totient : ℝ)) *
+      (∫ β in (-(1 / (2 * (q : ℝ) * (Q : ℝ))))..(1 / (2 * (q : ℝ) * (Q : ℝ))),
+        ‖∑ n ∈ Finset.Icc 1 N,
+          Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (β : ℂ))‖ ^ 2) ≤
+    (15 / 16) * (N : ℝ) * Real.log (N : ℝ) + 15 * (N : ℝ)) ∧
+(∀ (N K Q : ℕ) (c : ℝ), 4 ≤ N → 1 ≤ K → K ≤ N → 1 ≤ Q →
+  (49 / 50 : ℝ) * (N : ℝ) ≤
+    ∑ p ∈ (Finset.Ioc K N).filter Nat.Prime, Real.log (p : ℝ) →
+  (49 / 50 : ℝ) * Real.log (N : ℝ) ≤ Real.log (K : ℝ) →
+  50 * (c + 15) < Real.log (N : ℝ) →
+  c * (N : ℝ) <
+    (∫ α in (0 : ℝ)..(1 : ℝ),
+      ‖∑ n ∈ Finset.Icc 1 N, (ArithmeticFunction.vonMangoldt n : ℂ) *
+        Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (α : ℂ))‖ ^ 2) -
+    ∑ q ∈ Finset.Icc 1 Q,
+      ((((ArithmeticFunction.moebius q : ℤ) ^ 2 : ℤ) : ℝ) / (q.totient : ℝ)) *
+        (∫ β in (-(1 / (2 * (q : ℝ) * (Q : ℝ))))..(1 / (2 * (q : ℝ) * (Q : ℝ))),
+          ‖∑ n ∈ Finset.Icc 1 N,
+            Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (β : ℂ))‖ ^ 2))

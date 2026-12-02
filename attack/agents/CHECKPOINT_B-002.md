@@ -53,3 +53,14 @@ B-002 remains `open`.
 - [P] Completed the [Wave 2 audit](../audit/B002_ASTRA_CENTERING_ATTACK.md), including rational certificate and direct scan source. Both finite algebra declarations passed Lean 4.16.0 with exactly the three allowed dependencies. [U] They remain proposed for the pinned 4.36.0 project.
 - [P] Derived a negative main term for the sum of the centered differences and leading energy asymptotics on the two sparse families. [U] The signed lower bound for a specified target is open under ERH. Logged the precise failure to transfer across centers.
 - [P] Released lease `788f7e551cc34a7abc7ecf2a94d25ec0` with reason `missing_lemma`. Confirmed the desk lists B-002 as open, no lease for this holder, and issue #2 open with both progress comments. [Closing comment](https://github.com/nisbenz/goldbach-grh-lean/issues/2#issuecomment-7223333483)
+
+
+## Wave 3–5 (Post-Nov-2026 Attack Campaign) — `gemini-b002-postgrh` (2026-12-02)
+
+- Audited `lsernau/grh-lean` (`GUIDE.md`, `INDEX.md`, `MainInequality.lean`, `OneSidedBound.lean`, `Heights.lean`, `TwistedLattice.lean`, `PrimeSums.lean`, `Count.lean`) directly against Binary Goldbach.
+- Completed 3 strict-checked Lean `v4.36.0` modules (3/3 `ACCEPTED`, `defs=[]`, standard axioms only, 262 newly kernel-replayed constants):
+  1. `Goldbach.ArakelovBostGoldbach` (`GB-B002-ARAKELOV-BOST-GOLDBACH`, run `e1d471ac24604e5ca226a97dcc2293ab`, 19 constants, sha256 `0fac1fa3c3dfc5ad2e97a0803d1056f202da67edf182b9ec5eab74475465b9f2`): Arakelov product-formula & Bost-slope (`IndexLe` + jet-divisibility) Goldbach criteria, reflected Gelfond–Schnirelmann partial-fraction decoupling (`N * lcm(1..N-1)` clears all `∑ c_k/(k(N-k))`), `p`-adic reflection-unit invisibility, Chebyshev budget split, and concrete `s_20 = -1/190` zero-Goldbach-prime witness.
+  2. `Goldbach.PostGrhShortIntervalGoldbach` (`GB-B002-POST-GRH-SHORT-INTERVAL`, run `b8cc29583d9d402f8ae2aeb759b31707`, 71 constants, sha256 `c68065883314146f8f5394d2315fc0df41c191e3e11303a41ea2267367cbd69a`): `v4.36.0` H3 reflection-energy & centering identities, universal elementary prime-power bound `ψ(M)-θ(M) ≤ √M log M` & H3 ⇒ Binary Goldbach bridge, and **positive post-Nov-2026 theorem**: explicit RH ⇒ short-interval Binary Goldbach (`∃ t < H, N + 2t = p + q` for `H ≫ C √N log^2 N`).
+  3. `Goldbach.PostGrhMinorArcL2Wall` (`GB-B002-POST-GRH-MINOR-ARC-L2-WALL`, run `9e3cd5a1ea47416c849c89495d0ca95c`, 172 constants, sha256 `59c07a7c6ffb630035a2e5ec201ca304b022a86472150ae7d6464bc9a4b9d21f`): exact Parseval, single-arc dual `L^2` cap `min(N, N^2/(qQ))`, **Universal Disjoint Major-Arc `L^2` Ceiling** (`≤ (15/16) N log N + 15 N` for EVERY `Q ≥ 1`), and minor-arc `L^2` deficit strictly exceeding any linear Goldbach main term `c · N`.
+- Full audit report: `attack/audit/B002_POST_GRH_ATTACK.md`.
+- Status: `B-002` remains **OPEN**; pointwise Strong Goldbach (`E(X) = 0`) is still open even post-Nov-2026 GRH.

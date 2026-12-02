@@ -889,6 +889,30 @@
       "statement": "Goldbach.BilinearParitySeparation: strict-checked v4.36.0 weighted cube-root-rough prime-mass identity 2 P = S - B, exact dispersion lower bound O >= -D and Cauchy-Schwarz bounds T_b^2 <= ||b||_2^2 (D+O) and V^2 <= |J| (D+O), exact left-prime-erasure invisibility on all d, k > 1 boxes, and exact Vaughan-recombination prime-existence bridge.",
       "source": "attack/lean/Goldbach/BilinearParitySeparation.lean; attack/audit/B003_BILINEAR_PARITY_SEPARATION.statement; attack/audit/B003_BILINEAR_PARITY_SEPARATION.md",
       "notes": "Strict run aef74b26c7b848aa9ad7313896b5b796 ACCEPTED (12 constants, defs=[], axioms [propext, Classical.choice, Quot.sound], sha256 13b56fa422ee5708818ee08f2946e652ccbbad472d9b3e3e6a51ceb61006d6c5); desk submission af75bc08eaf54f33acbe5f4837a55d22. Accompanied by asymmetric-box numerical separation across primorials (30030..1021020). B-003 remains open."
+    },
+    {
+      "id": "GB-B002-ARAKELOV-BOST-GOLDBACH",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "Goldbach.ArakelovBostGoldbach: adapts the product-formula / Bost-slope / TwistedLattice / Gelfond-Schnirelmann mechanism (lsernau/grh-lean) to Binary Goldbach: exact Arakelov product-formula Goldbach criterion, exact abstract Bost-slope criteria in both IndexLe and MainInequality jet-divisibility directions, unconditional reflected Gelfond-Schnirelmann partial-fraction decoupling (N * lcm(1..N-1) clears sum c_k/(k(N-k)) to an integer for every N >= 2 and every c : Nat -> Int), p-adic reflection-unit invisibility (Nat.Coprime (N-p) p for p < N, not p | N), Chebyshev budget split, and concrete N = 20 witness s_20 = -1/190 with zero Goldbach primes in its denominator 190.",
+      "source": "attack/lean/Goldbach/ArakelovBostGoldbach.lean; attack/audit/B002_ARAKELOV_BOST_GOLDBACH.statement; attack/audit/B002_POST_GRH_ATTACK.md",
+      "notes": "Strict run e1d471ac24604e5ca226a97dcc2293ab ACCEPTED (19 constants, defs=[], axioms [Quot.sound, propext, Classical.choice], sha256 0fac1fa3c3dfc5ad2e97a0803d1056f202da67edf182b9ec5eab74475465b9f2); desk submission f48b83919be14d33a3a781775c1cbb7f. B-002 remains open."
+    },
+    {
+      "id": "GB-B002-POST-GRH-SHORT-INTERVAL",
+      "status": "checked",
+      "hypothesis": "none for Parts 1-3 (unconditional Lean v4.36.0 proofs of H3 reflection-energy identities, centered Goldbach expansion, universal elementary prime-power excess psi(M)-theta(M) <= sqrt(M)*log M, pair loss <= 2*sqrt(m)*(log m)^2, and H3 => Binary Goldbach bridge); Part 4 takes an explicit RH Chebyshev bound |psi(x) - x| <= C*sqrt(x)*(log x)^2 (x >= 74) as an explicit hypothesis",
+      "statement": "Goldbach.PostGrhShortIntervalGoldbach: upgrades Astra's H3 reflection-energy and centered Goldbach identities to strict-checked Lean v4.36.0, proves unconditionally psi(M) - theta(M) <= sqrt(M) * log M (all M >= 2), R_2(m) - R_prime(m) <= 2*sqrt(m)*(log m)^2, and the exact H3 => Binary Goldbach bridge; and proves from any explicit RH Chebyshev bound |psi(x)-x| <= C*sqrt(x)*(log x)^2 (x >= 74) that every short even interval [N, N+2H) above the explicit H >> C*sqrt(N+2H)*(log(N+2H))^2 threshold contains a Binary Goldbach number N + 2t = p + q.",
+      "source": "attack/lean/Goldbach/PostGrhShortIntervalGoldbach.lean; attack/audit/B002_POST_GRH_SHORT_INTERVAL.statement; attack/audit/B002_POST_GRH_ATTACK.md",
+      "notes": "Strict run b8cc29583d9d402f8ae2aeb759b31707 ACCEPTED (71 constants, defs=[], axioms [Quot.sound, propext, Classical.choice], sha256 c68065883314146f8f5394d2315fc0df41c191e3e11303a41ea2267367cbd69a); desk submission 08e58215cd214c90820d87e4584a1097. B-002 remains open."
+    },
+    {
+      "id": "GB-B002-POST-GRH-MINOR-ARC-L2-WALL",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "Goldbach.PostGrhMinorArcL2Wall: proves unconditionally on Lean v4.36.0 exact Parseval on [a, a+1], the single-arc dual L^2 cap int_{-1/(2qQ)}^{1/(2qQ)} ||V_N(beta)||^2 <= min(N, N^2/(qQ)), the Universal Disjoint Major-Arc L^2 Ceiling sum_{q=1}^Q (mu(q)^2/phi(q)) int_{-1/(2qQ)}^{1/(2qQ)} ||V_N(beta)||^2 <= (15/16) N log N + 15 N for EVERY N >= 4 and EVERY cutoff Q >= 1 (including Q > sqrt(N)), and that whenever theta(N)-theta(K) >= (49/50) N, log K >= (49/50) log N, and log N > 50(c+15), the unexplained minor-arc L^2 deficit strictly exceeds c*N for every Q >= 1.",
+      "source": "attack/lean/Goldbach/PostGrhMinorArcL2Wall.lean; attack/audit/B002_POST_GRH_MINOR_ARC_L2_WALL.statement; attack/audit/B002_POST_GRH_ATTACK.md",
+      "notes": "Strict run 9e3cd5a1ea47416c849c89495d0ca95c ACCEPTED (172 constants, defs=[], axioms [propext, Classical.choice, Quot.sound], sha256 59c07a7c6ffb630035a2e5ec201ca304b022a86472150ae7d6464bc9a4b9d21f); desk submission 1c73406576ac426eb65452a02907b93c. Proves unsigned minor-arc L^2 bounds cannot resolve pointwise Binary Goldbach at any cutoff Q even post-GRH. B-002 remains open."
     }
   ]
 }
